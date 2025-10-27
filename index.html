@@ -68,21 +68,37 @@
             font-size: 12px;
             color: #aaaaaa; /* Светло-серый цвет для футера */
         }
+
+        #videoContainer {
+            display: none; /* Скрыть контейнер видео по умолчанию */
+            position: absolute; /* Позиционирование для видео */
+            top: 50%; /* Центрирование по вертикали */
+            left: 50%; /* Центрирование по горизонтали */
+            transform: translate(-50%, -50%); /* Центрирование */
+        }
     </style>
     <script>
         function validateForm() {
             const username = document.getElementById("username").value;
             const password = document.getElementById("password").value;
 
-            // Укажите здесь свой логин и пароль
+            // Укажите здесь свои логины и пароли
             const correctUsername = "Cleve"; // Замените на ваш логин
             const correctPassword = "Cleve228notfake"; // Замените на ваш пароль
+
+            const specialUsername = "Choogone"; // Логин для специального доступа
+            const specialPassword = "Choogone123"; // Пароль для специального доступа
 
             if (username === correctUsername && password === correctPassword) {
                 // Перенаправление на другой сайт
                 window.location.href = "https://www.roblox.com/home"; // Замените на нужный вам URL
+            } else if (username === specialUsername && password === specialPassword) {
+                // Скрыть форму и показать видео
+                document.getElementById("loginForm").style.display = "none";
+                document.getElementById("videoContainer").style.display = "block";
+                document.getElementById("videoText").innerText = "Ебать ты лох ебаный";
             } else {
-                alert("get out.");
+                alert("wrong");
             }
         }
     </script>
@@ -90,7 +106,7 @@
 <body>
     <div>
         <h2>Cleve site</h2>
-        <form onsubmit="event.preventDefault(); validateForm();">
+        <form id="loginForm" onsubmit="event.preventDefault(); validateForm();">
             <label for="username">Login:</label>
             <input type="text" id="username" name="username" required><br>
 
@@ -99,9 +115,14 @@
 
             <input type="submit" value="login">
         </form>
+        <div id="videoContainer">
+            <h2 id="videoText"></h2>
+            <div style="position: relative; padding-top: 177.78%; width: 100%">
+                <iframe src="https://kinescope.io/embed/iXLtCqS2ss3Whc6bACnJ5V" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;"></iframe>
+            </div>
+        </div>
         <div class="footer">
             Don t try to deceive me you pathetic man.
         </div>
     </div>
 </body>
-</html>
